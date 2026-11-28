@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Laboratorio práctico de Blue Team y preparación para HTB CDSA.">
+  <title>SOC Training Lab — Laboratorio Blue Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="SOC Training Lab, inicio">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>SOC TRAINING</b><small>LABORATORIO BLUE TEAM</small></span>
+      </a>
+      <div class="side-label">ESPACIO DE TRABAJO</div>
+      <nav class="side-nav">
+        <a href="#inicio" class="nav-link active" data-view="inicio"><span class="nav-icon">▦</span> Panel principal</a>
+        <a href="#retos" class="nav-link" data-view="retos"><span class="nav-icon">⌘</span> Biblioteca de retos <span class="nav-count" id="navCount">6</span></a>
+        <a href="#ruta" class="nav-link" data-view="ruta"><span class="nav-icon">⌁</span> Ruta CDSA</a>
+        <a href="#progreso" class="nav-link" data-view="progreso"><span class="nav-icon">◷</span> Mi progreso</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">OBJETIVO ACTUAL</div>
+        <div class="goal-card">
+          <div class="goal-icon">◈</div>
+          <b>HTB CDSA</b>
+          <p>Construye criterio de analista SOC practicando con evidencia real.</p>
+          <div class="goal-track"><span></span></div>
+          <small>Aprender · Investigar · Detectar · Responder</small>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> ENTORNO DE PRÁCTICA PERSONAL</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb">SOC TRAINING LAB <span>/</span> <b id="crumb">PANEL PRINCIPAL</b></div>
+        <div class="top-right"><span class="live-pill"><i></i> MODO LABORATORIO</span><span class="avatar">BT</span></div>
+      </header>
+
+      <section class="view active-view" id="view-inicio">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> CENTRO DE OPERACIONES DE APRENDIZAJE</div>
+            <h1>Entrena como un <span>analista SOC.</span></h1>
+            <p class="lead">Menos teoría pasiva. Más investigación, registros y evidencia. Cada reto te acerca a trabajar en un SOC y a la certificación CDSA.</p>
+          </div>
+          <div class="date-chip"><span class="date-square">◷</span><span><b id="todayLabel">TU LABORATORIO</b><small>Tu progreso se guarda en este dispositivo</small></span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>RETOS COMPLETADOS</span><span class="stat-symbol green">✓</span></div><strong id="completedStat">0</strong><small>De <span id="totalStat">6</span> retos disponibles</small></article>
+          <article class="stat-card"><div class="stat-top"><span>EN PROGRESO</span><span class="stat-symbol blue">◷</span></div><strong id="progressStat">0</strong><small>Casos que has comenzado</small></article>
+          <article class="stat-card"><div class="stat-top"><span>RACHA DE PRÁCTICA</span><span class="stat-symbol amber">✦</span></div><strong id="streakStat">0 <em>días</em></strong><small>Constancia antes que velocidad</small></article>
+          <article class="stat-card"><div class="stat-top"><span>OBJETIVO SEMANAL</span><span class="stat-symbol purple">◎</span></div><strong><span id="weeklyStat">0</span><em>/3</em></strong><small>Retos completados esta semana</small></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">TU SIGUIENTE PASO</div><h2>Continúa tu entrenamiento</h2></div><a class="text-link" href="#retos" data-view="retos">Ver todos los retos <span>→</span></a></div>
+        <article class="featured-card" id="featuredCard">
+          <div class="featured-content"><div class="tag-row"><span class="tag tag-green">RECOMENDADO</span><span class="tag tag-outline">NIVEL INICIAL</span><span class="mono muted">CASO 01</span></div>
+            <h3>¿Quién está intentando entrar por SSH?</h3>
+            <p>Genera intentos de autenticación desde Kali y aprende a distinguir un usuario inexistente, una contraseña incorrecta y un inicio de sesión exitoso en Linux.</p>
+            <div class="featured-meta"><span>◷ 30–45 min</span><span>▤ Linux · Logs</span><span>⌖ Laboratorio local</span></div>
+            <button class="btn btn-primary" data-open="ssh-auth">Abrir investigación <span>→</span></button>
+          </div>
+          <div class="terminal-art" aria-hidden="true"><div class="terminal-top"><i></i><i></i><i></i><span>auth.log — live view</span></div><div class="terminal-lines"><p><b>$</b> sudo tail -f /var/log/auth.log</p><p class="line-muted">Nov 27 19:04:11 ubuntu sshd[1842]:</p><p class="line-red">Failed password for invalid user admin</p><p class="line-muted">Nov 27 19:04:18 ubuntu sshd[1848]:</p><p class="line-amber">Failed password for analyst</p><p class="line-green">Accepted publickey for analyst</p><p class="cursor-line"><b>$</b> <span></span></p></div><div class="terminal-foot"><span class="status-dot"></span> REGISTROS DE EJEMPLO · NO SON EVENTOS EN VIVO</div></div>
+        </article>
+
+        <div class="section-heading compact-heading"><div><div class="eyebrow">PLAN DE ENTRENAMIENTO</div><h2>Esta semana en el laboratorio</h2></div><span class="week-target">OBJETIVO: 3 RETOS / SEMANA</span></div>
+        <div class="weekly-grid" id="weeklyCards"></div>
+        <div class="bottom-note"><span>ⓘ</span><p><b>Regla del laboratorio:</b> trabaja únicamente con máquinas, redes y cuentas propias o con autorización explícita. No necesitas atacar sistemas reales para aprender a investigar incidentes.</p></div>
+      </section>
+
+      <section class="view" id="view-retos">
+        <div class="page-heading"><div class="eyebrow">CENTRO DE INVESTIGACIÓN</div><h1>Biblioteca de <span>retos</span></h1><p>Busca un caso, filtra por área o dificultad y abre su guía de laboratorio.</p></div>
+        <div class="filter-panel">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar: SSH, Windows, Wireshark, eventos..." autocomplete="off"><kbd>/</kbd></label>
+          <div class="filter-row"><div class="filter-group"><label for="categoryFilter">ÁREA</label><select id="categoryFilter"><option value="all">Todas las áreas</option><option>Linux</option><option>Windows</option><option>Redes</option><option>SIEM</option><option>Detección</option></select></div>
+            <div class="filter-group"><label for="levelFilter">DIFICULTAD</label><select id="levelFilter"><option value="all">Todos los niveles</option><option>Inicial</option><option>Básico</option><option>Intermedio</option></select></div>
+            <div class="filter-group"><label for="statusFilter">ESTADO</label><select id="statusFilter"><option value="all">Todos</option><option value="pending">Pendiente</option><option value="started">En progreso</option><option value="done">Completado</option></select></div>
+            <button class="btn btn-quiet" id="clearFilters">Limpiar filtros</button>
+          </div>
+        </div>
+        <div class="results-bar"><b id="resultCount">6 retos</b><span>Selecciona un reto para ver los pasos y la evidencia esperada.</span></div>
+        <div class="challenge-grid" id="challengeGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No encontramos ese reto</h3><p>Prueba con otra palabra o elimina algún filtro.</p></div>
+      </section>
+
+      <section class="view" id="view-ruta">
+        <div class="page-heading"><div class="eyebrow">MAPA DE APRENDIZAJE</div><h1>Ruta hacia <span>CDSA</span></h1><p>Una progresión práctica: primero entiende la telemetría, luego detecta, investiga y responde.</p></div>
+        <div class="roadmap">
+          <div class="road-step"><div class="road-marker done-marker">01</div><div class="road-body"><div class="road-top"><span class="tag tag-green">FUNDAMENTOS</span><span class="mono muted">ETAPA 01</span></div><h3>Fuentes de datos y sistemas operativos</h3><p>Linux, Windows Event Logs, autenticación, procesos, usuarios, permisos y eventos del sistema.</p><div class="road-skills"><span>journalctl</span><span>auth.log</span><span>Event Viewer</span><span>Sysmon</span></div><small>Meta: saber dónde buscar y qué significa cada evento.</small></div></div>
+          <div class="road-step"><div class="road-marker">02</div><div class="road-body"><div class="road-top"><span class="tag tag-blue">TELEMETRÍA</span><span class="mono muted">ETAPA 02</span></div><h3>Redes y análisis de tráfico</h3><p>TCP/IP, DNS, HTTP, conexiones, PCAP, Wireshark y reconocimiento de patrones anómalos.</p><div class="road-skills"><span>Wireshark</span><span>tcpdump</span><span>DNS</span><span>HTTP</span></div><small>Meta: reconstruir qué ocurrió a partir del tráfico.</small></div></div>
+          <div class="road-step"><div class="road-marker">03</div><div class="road-body"><div class="road-top"><span class="tag tag-purple">SIEM Y DETECCIÓN</span><span class="mono muted">ETAPA 03</span></div><h3>Centralización, consultas y alertas</h3><p>Elastic, Kibana, ingestión de logs, reglas de detección, falsos positivos y enriquecimiento.</p><div class="road-skills"><span>Elastic</span><span>KQL</span><span>Sigma</span><span>Alertas</span></div><small>Meta: pasar de eventos aislados a detecciones útiles.</small></div></div>
+          <div class="road-step"><div class="road-marker">04</div><div class="road-body"><div class="road-top"><span class="tag tag-amber">INVESTIGACIÓN</span><span class="mono muted">ETAPA 04</span></div><h3>Threat hunting y análisis de incidentes</h3><p>IOC, MITRE ATT&CK, correlación, timeline, hipótesis, alcance e impacto.</p><div class="road-skills"><span>MITRE ATT&CK</span><span>IOC</span><span>Timeline</span><span>Hunting</span></div><small>Meta: sostener una conclusión con evidencia verificable.</small></div></div>
+          <div class="road-step"><div class="road-marker">05</div><div class="road-body"><div class="road-top"><span class="tag tag-red">RESPUESTA</span><span class="mono muted">ETAPA 05</span></div><h3>Respuesta a incidentes y forense</h3><p>Triage, contención, erradicación, recuperación, documentación y comunicación.</p><div class="road-skills"><span>IR lifecycle</span><span>Forense</span><span>Playbooks</span><span>Reportes</span></div><small>Meta: actuar con método y documentar cada decisión.</small></div></div>
+        </div>
+        <div class="bottom-note"><span>ⓘ</span><p>Esta ruta es una guía de estudio orientativa alineada con competencias habituales de un analista SOC y preparación Blue Team. No sustituye el temario oficial vigente de HTB Academy.</p></div>
+      </section>
+
+      <section class="view" id="view-progreso">
+        <div class="page-heading"><div class="eyebrow">REGISTRO PERSONAL</div><h1>Tu <span>progreso</span></h1><p>El avance se almacena localmente en tu navegador. No se envía a ningún servidor.</p></div>
+        <div class="progress-layout"><div class="progress-main"><div class="progress-card"><div class="progress-card-top"><div><span class="eyebrow">AVANCE GENERAL</span><h2 id="progressPercent">0%</h2></div><div class="progress-ring" id="progressRing"><span id="ringText">0%</span></div></div><div class="large-track"><span id="largeTrack"></span></div><p id="progressCaption">Tu primera investigación está por comenzar.</p></div>
+          <div class="progress-card"><span class="eyebrow">HISTORIAL DE RETOS</span><div id="historyList" class="history-list"></div></div></div>
+          <aside class="progress-side"><div class="progress-card"><span class="eyebrow">TU RITMO</span><div class="rhythm-number" id="rhythmNumber">0</div><p>retos completados</p><div class="mini-divider"></div><p class="muted">Objetivo recomendado: 3 investigaciones prácticas por semana.</p></div><div class="progress-card danger-card"><h3>Reiniciar progreso</h3><p>Esto borra las marcas de retos completados y en progreso guardadas en este navegador.</p><button class="btn btn-danger" id="resetProgress">Reiniciar mi progreso</button></div></aside></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="challengeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="challenge-modal"><button class="modal-close" id="closeModal" aria-label="Cerrar">×</button><div id="modalContent"></div></article>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
